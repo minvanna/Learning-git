@@ -9,12 +9,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.service.annotation.PutExchange;
 
 import com.vanna.java.school.phoneshop_night.dto.BrandDTO;
 import com.vanna.java.school.phoneshop_night.entity.Brand;
+import com.vanna.java.school.phoneshop_night.mapper.BrandMapper;
 import com.vanna.java.school.phoneshop_night.service.BrandService;
-import com.vanna.java.school.phoneshop_night.service.util.Mapper;
 
 @RestController
 @RequestMapping("brands")
@@ -29,21 +28,22 @@ public class BrandController {
 	
 	@RequestMapping(method = RequestMethod.POST)
 	public ResponseEntity<?> create(@RequestBody BrandDTO brandDTO) {
-		Brand brand = Mapper.toBrand(brandDTO);
+		//Brand brand = Mapper.toBrand(brandDTO);
+		Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
 		brand = brandService.create(brand);
-		return ResponseEntity.ok(Mapper.toBrandDTO(brand));
+		return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
 	}
-	
+	//51 28
 	
 	@GetMapping("{id}")
 	public ResponseEntity<?> getOneBrand(@PathVariable("id") Integer brandId){
 		Brand brand = brandService.getById(brandId);
-		return ResponseEntity.ok(Mapper.toBrandDTO(brand));
+		return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(brand));
 	}
 	@PutMapping("{id}")
 	public ResponseEntity<?> update(@PathVariable("id") Integer brandId, @RequestBody BrandDTO brandDTO){
-		Brand brand = Mapper.toBrand(brandDTO);
+		Brand brand = BrandMapper.INSTANCE.toBrand(brandDTO);
 		Brand updateBrand = brandService.update(brandId, brand);
-		return ResponseEntity.ok(Mapper.toBrandDTO(updateBrand));
+		return ResponseEntity.ok(BrandMapper.INSTANCE.toBrandDTO(updateBrand));
 	}
 }
